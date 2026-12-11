@@ -1147,7 +1147,7 @@ window.FL = window.FL || (() => {
   const chromium = !!window.chrome || /Chrome\//.test(navigator.userAgent);
   const fullHD = () => !coarse && !slow && !noHD && chromium && innerWidth > innerHeight;
   const CONC = coarse ? 8 : 10, HDCONC = 4, KEEP_HD = 6, REST_MS = 120;
-  const live = []; let act = 0, hdAct = 0, uid = 0, rq = 0, rt = 0, lastRank = 0;
+  const live = []; let act = 0, hdAct = 0, uid = 0, rq = 0, rt = 0, lastRank = 0, tickT = 0, tickN = 0, pq = 0; const PER_FRAME = 3;
   const pad = (i) => String(i).padStart(3, '0');
   const order = (n) => { const seen = new Set(), P = [], add = (a, i) => { if (i >= 0 && i < n && !seen.has(i)) { seen.add(i); a.push(i); } };
     const p0 = []; add(p0, 0); add(p0, n - 1); P.push(p0);
@@ -1162,10 +1162,14 @@ window.FL = window.FL || (() => {
     const im = new Image(); im.decoding = 'async'; im._fl = [(hd ? S.hd : S.sd).split('/').slice(-2, -1)[0], i]; let done = false, url = ''; hd ? hdAct++ : act++;
     const ctl = window.AbortController ? new AbortController() : null;
     const fin = (ok) => { if (done) return; done = true; hd ? hdAct-- : act--; S.fly.delete(im); if (url) URL.revokeObjectURL(url); if (!hd) S.left--;
-      if (ok && !S.dead) (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { if (S.dead) return;
+      /* decode before use only what is about to be drawn: a sharp frame, or a motion frame next to the playhead. The rest are decoded
+         a few frames ahead of the playhead as it moves (touch); decoding all 120 on arrival stalled Safari for 60-135 ms when a film
+         came back from the cache in one burst */
+      const soon = hd || S.loaded < 2 || Math.abs(i - S.focus) <= 8;
+      if (ok && !S.dead) (soon && im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { if (S.dead) return;
         if (hd) { S.hdf.set(i, im); if (!S.full) while (S.hdf.size > KEEP_HD) { const k = S.hdf.keys().next().value; S.hdf.delete(k); S.asked.delete(k); }
           S.hdn = S.hdf.size; if (S.full && S.hdf.size >= S.n) S.hdFull = true; }
-        else { S.frames[i] = im; S.loaded++; }
+        else { S.frames[i] = im; S.loaded++; if (window.__flog) window.__flog.push([performance.now(), 'f', '']); }
         if (S.on) S.on(i, hd); });
       pump(); };
     S.fly.set(im, () => { if (ctl) ctl.abort(); im.onload = im.onerror = null; fin(false); });
@@ -1174,7 +1178,11 @@ window.FL = window.FL || (() => {
       .then((b) => { if (done) return; url = URL.createObjectURL(b); im.src = url; }).catch(() => fin(false));
   }
   function pump() {
-    while (act < CONC) { let S = null, i = -1; for (const s of live) { if (s.sc > 40 && act) continue; i = take(s, s.P); if (i >= 0) { S = s; break; } } if (!S) break; get(S, i, false); }
+    /* at most PER_FRAME new requests per screen refresh: frames coming back from the browser's cache all at once would otherwise
+       each land in the same few milliseconds and hold the page still */
+    const now = performance.now(); if (now - tickT > 12) { tickT = now; tickN = 0; }
+    while (act < CONC) { if (tickN >= PER_FRAME) { if (!pq) pq = requestAnimationFrame(() => { pq = 0; pump(); }); break; }
+      let S = null, i = -1; for (const s of live) { if (s.sc > 40 && act) continue; i = take(s, s.P); if (i >= 0) { S = s; break; } } if (!S) break; tickN++; get(S, i, false); }
     /* the whole sharp set, for the film on screen only, once every motion frame within three screens is in */
     if (!fullHD() || live.some((s) => s.sc < 3 && s.left > 0)) return;
     const S = live.find((s) => s.sc === 0 && s.hd && !s.hdFull); if (!S) return;
@@ -1200,9 +1208,9 @@ window.FL = window.FL || (() => {
       S.timer = setTimeout(() => { if (S.dead) return; S.still = true; const i = both ? Math.floor(x) : Math.round(x); rest(i, both); if (S.on) S.on(i, true); }, REST_MS); };
     /* the sharp frame to draw for i right now, or null: only at rest, or when the whole sharp set is in */
     S.pick = (i) => ((S.still || S.hdFull) && S.hdf.get(i)) || null;
-    S.kill = () => { if (S.dead) return; S.dead = true; clearTimeout(S.timer); for (const [, stop] of [...S.fly]) stop();
+    S.kill = () => { if (S.dead) return; S.dead = true; if (window.__flog) window.__flog.push([performance.now(), 'kill', S.sd.split('/').slice(-2, -1)[0] + ' ' + S.loaded]); clearTimeout(S.timer); for (const [, stop] of [...S.fly]) stop();
       const k = live.indexOf(S); if (k >= 0) live.splice(k, 1); S.hdf.clear(); pump(); };
-    live.push(S); kick(); return S;
+    live.push(S); kick(); if (window.__flog) window.__flog.push([performance.now(), 'seq', S.sd.split('/').slice(-2, -1)[0]]); return S;
   }
   return { seq, kick, live, get busy() { return act + hdAct; } };
 })();
