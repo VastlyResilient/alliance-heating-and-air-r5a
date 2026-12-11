@@ -1181,16 +1181,19 @@ window.FL = window.FL || (() => {
     if (!S.HP) { S.full = true; S.HP = [order(S.n).flat().filter((i) => !S.asked.has(i))]; }
     while (hdAct < HDCONC) { const i = take(S, S.HP); if (i < 0) break; S.asked.add(i); get(S, i, true); }
   }
-  function rank() { rq = 0; lastRank = performance.now(); for (const S of live) S.sc = score(S); live.sort((a, b) => a.sc - b.sc || a.id - b.id); pump(); }
+  /* equal scores (two films in one pinned stage): the one whose picture is moving now goes first */
+  function rank() { rq = 0; const now = lastRank = performance.now(); for (const S of live) { S.sc = score(S); S.idle = now - S.tt < 1500 ? 0 : 1; } live.sort((a, b) => a.sc - b.sc || a.idle - b.idle || a.id - b.id); pump(); }
   const kick = () => { if (!rq) rq = requestAnimationFrame(rank); };
   addEventListener('scroll', () => { if (performance.now() - lastRank > 200) kick(); clearTimeout(rt); rt = setTimeout(kick, 220); }, { passive: true });
   addEventListener('resize', kick);
   function seq(o) {
     const n = o.n | 0, S = { id: ++uid, el: o.el, rank: o.rank, n, sd: o.sd, hd: (slow || noHD) ? null : (o.hd || null), on: o.on, frames: new Array(n), loaded: 0, hdn: 0, hdFull: false, full: false,
-      hdf: new Map(), asked: new Set(), focus: o.focus || 0, P: order(n), HP: null, left: n, fly: new Map(), dead: false, sc: 99, still: false, tx: null, timer: 0, warm: new Set() };
+      hdf: new Map(), asked: new Set(), focus: o.focus || 0, P: order(n), HP: null, left: n, only: o.only || null, fly: new Map(), dead: false, sc: 99, still: false, tx: null, tt: 0, idle: 1, timer: 0, warm: new Set() };
+    /* a film that only ever shows part of itself (the season switch plays frames 20-50) fetches only that part */
+    if (S.only) { S.P = S.P.map((p) => p.filter((i) => i >= S.only[0] && i <= S.only[1])); S.left = S.P.reduce((t, p) => t + p.length, 0); }
     const rest = (i, both) => { if (!S.hd || S.dead) return; for (const j of both ? [i, i + 1] : [i]) { if (j < 0 || j >= n || S.asked.has(j)) continue; S.asked.add(j); get(S, j, true); } };
     /* call in draw with the playhead position (frames, may be fractional) and whether two frames are being blended */
-    S.touch = (x, both) => { if (x === S.tx) return; const dir = S.tx == null || x >= S.tx ? 1 : -1, i0 = Math.round(x); S.tx = x; S.focus = x; S.still = false; clearTimeout(S.timer);
+    S.touch = (x, both) => { if (x === S.tx) return; const dir = S.tx == null || x >= S.tx ? 1 : -1, i0 = Math.round(x); S.tx = x; S.tt = performance.now(); S.focus = x; S.still = false; clearTimeout(S.timer);
       /* decode the next few motion frames ahead of the playhead, off the main thread: Safari otherwise decodes a frame as it is drawn (about 8 ms each once its cache has been cleared) */
       for (let k = 1; k <= 6; k++) { const j = i0 + dir * k, im = S.frames[j]; if (im && im.decode && !S.warm.has(j)) { S.warm.add(j); im.decode().catch(() => {}); } }
       if (S.warm.size > 48) S.warm = new Set([...S.warm].filter((j) => Math.abs(j - i0) <= 8));
