@@ -1125,6 +1125,80 @@ const io3 = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const range = (p, a, b) => clamp((p - a) / (b - a));
 const lerp = (a, b, t) => a + (b - a) * t;
 const isMobile = () => innerWidth < 768;
+/* ================= FL: one frame loader for every scroll film on the page (lag fix, Dec 11 2026) =================
+   Measured on the round 5 sites before this existed:
+   - at 20 Mbps a visitor scrolling at a normal pace saw 13 to 43 of a film's 120 frames (steps of 4 to 8 frames), because each
+     film loaded on its own, six at a time, and the sharp (HD) frames of the film just passed took the line from the next film;
+   - in Safari every sharp frame cost about 16 ms to draw (it is decoded as it is drawn), a whole screen refresh.
+   The rules here:
+   1. One queue for the whole page. The film on screen comes first, then the next film down the page, then the one after.
+      Frames arrive coarse to fine (first, last, every 8th, 4th, 2nd, the rest), nearest the playhead first.
+   2. While the picture moves it is drawn from the light motion frames. The sharp frame is fetched only for the frame the
+      visitor has stopped on, and drawn once. (Desktop Chromium, which draws sharp frames cheaply, also fills in the whole
+      sharp set for the film on screen once every nearby motion frame is in, and then plays it sharp in motion too.)
+   3. A network slot is freed when a frame has arrived, not when it has been decoded.
+   4. The few motion frames just ahead of the playhead are decoded before they are needed.
+   A player asks for a film with FL.seq({ el, n, sd, hd, on }) and reads S.frames; in draw it calls S.touch(position, blend)
+   and uses S.pick(i) || its own nearest motion frame. */
+window.FL = window.FL || (() => {
+  const net = navigator.connection || {}, coarse = matchMedia('(pointer: coarse)').matches;
+  const slow = !!net.saveData || /(^|-)2g|3g/.test(net.effectiveType || '');
+  const noHD = /[?&]hd=0\b/.test(location.search);
+  const chromium = !!window.chrome || /Chrome\//.test(navigator.userAgent);
+  const fullHD = () => !coarse && !slow && !noHD && chromium && innerWidth > innerHeight;
+  const CONC = coarse ? 8 : 10, HDCONC = 4, KEEP_HD = 6, REST_MS = 120;
+  const live = []; let act = 0, hdAct = 0, uid = 0, rq = 0, rt = 0, lastRank = 0;
+  const pad = (i) => String(i).padStart(3, '0');
+  const order = (n) => { const seen = new Set(), P = [], add = (a, i) => { if (i >= 0 && i < n && !seen.has(i)) { seen.add(i); a.push(i); } };
+    const p0 = []; add(p0, 0); add(p0, n - 1); P.push(p0);
+    for (const st of [8, 4, 2, 1]) { const a = []; for (let i = 0; i < n; i += st) add(a, i); P.push(a); } return P; };
+  /* 0 on screen; then films further down the page by distance; films already passed count for more; hidden ones last */
+  const score = (S) => { if (S.rank != null) return S.rank; if (!S.el || !S.el.getClientRects().length) return 60; const r = S.el.getBoundingClientRect(), vh = innerHeight || 1;
+    if (r.bottom > 0 && r.top < vh) return 0; return r.top >= vh ? 1 + (r.top - vh) / vh : 2 + (-r.bottom / vh) * 2; };
+  const take = (S, P) => { for (const p of P) { if (!p.length) continue; let k = 0, bd = 1e9; for (let j = 0; j < p.length; j++) { const d = Math.abs(p[j] - S.focus); if (d < bd) { bd = d; k = j; } } return p.splice(k, 1)[0]; } return -1; };
+  function get(S, i, hd) {
+    const im = new Image(); im.decoding = 'async'; let done = false; hd ? hdAct++ : act++;
+    const fin = (ok) => { if (done) return; done = true; hd ? hdAct-- : act--; S.fly.delete(im); if (!hd) S.left--;
+      if (ok && !S.dead) (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { if (S.dead) return;
+        if (hd) { S.hdf.set(i, im); if (!S.full) while (S.hdf.size > KEEP_HD) { const k = S.hdf.keys().next().value; S.hdf.delete(k); S.asked.delete(k); }
+          S.hdn = S.hdf.size; if (S.full && S.hdf.size >= S.n) S.hdFull = true; }
+        else { S.frames[i] = im; S.loaded++; }
+        if (S.on) S.on(i, hd); });
+      pump(); };
+    S.fly.set(im, fin); im.onload = () => fin(true); im.onerror = () => fin(false);
+    im.src = (hd ? S.hd : S.sd) + pad(i) + '.webp';
+  }
+  function pump() {
+    while (act < CONC) { let S = null, i = -1; for (const s of live) { if (s.sc > 40 && act) continue; i = take(s, s.P); if (i >= 0) { S = s; break; } } if (!S) break; get(S, i, false); }
+    /* the whole sharp set, for the film on screen only, once every motion frame within three screens is in */
+    if (!fullHD() || live.some((s) => s.sc < 3 && s.left > 0)) return;
+    const S = live.find((s) => s.sc === 0 && s.hd && !s.hdFull); if (!S) return;
+    if (!S.HP) { S.full = true; S.HP = [order(S.n).flat().filter((i) => !S.asked.has(i))]; }
+    while (hdAct < HDCONC) { const i = take(S, S.HP); if (i < 0) break; S.asked.add(i); get(S, i, true); }
+  }
+  function rank() { rq = 0; lastRank = performance.now(); for (const S of live) S.sc = score(S); live.sort((a, b) => a.sc - b.sc || a.id - b.id); pump(); }
+  const kick = () => { if (!rq) rq = requestAnimationFrame(rank); };
+  addEventListener('scroll', () => { if (performance.now() - lastRank > 200) kick(); clearTimeout(rt); rt = setTimeout(kick, 220); }, { passive: true });
+  addEventListener('resize', kick);
+  function seq(o) {
+    const n = o.n | 0, S = { id: ++uid, el: o.el, rank: o.rank, n, sd: o.sd, hd: (slow || noHD) ? null : (o.hd || null), on: o.on, frames: new Array(n), loaded: 0, hdn: 0, hdFull: false, full: false,
+      hdf: new Map(), asked: new Set(), focus: o.focus || 0, P: order(n), HP: null, left: n, fly: new Map(), dead: false, sc: 99, still: false, tx: null, timer: 0, warm: new Set() };
+    const rest = (i, both) => { if (!S.hd || S.dead) return; for (const j of both ? [i, i + 1] : [i]) { if (j < 0 || j >= n || S.asked.has(j)) continue; S.asked.add(j); get(S, j, true); } };
+    /* call in draw with the playhead position (frames, may be fractional) and whether two frames are being blended */
+    S.touch = (x, both) => { if (x === S.tx) return; const dir = S.tx == null || x >= S.tx ? 1 : -1, i0 = Math.round(x); S.tx = x; S.focus = x; S.still = false; clearTimeout(S.timer);
+      /* decode the next few motion frames ahead of the playhead, off the main thread: Safari otherwise decodes a frame as it is drawn (about 8 ms each once its cache has been cleared) */
+      for (let k = 1; k <= 6; k++) { const j = i0 + dir * k, im = S.frames[j]; if (im && im.decode && !S.warm.has(j)) { S.warm.add(j); im.decode().catch(() => {}); } }
+      if (S.warm.size > 48) S.warm = new Set([...S.warm].filter((j) => Math.abs(j - i0) <= 8));
+      S.timer = setTimeout(() => { if (S.dead) return; S.still = true; const i = both ? Math.floor(x) : Math.round(x); rest(i, both); if (S.on) S.on(i, true); }, REST_MS); };
+    /* the sharp frame to draw for i right now, or null: only at rest, or when the whole sharp set is in */
+    S.pick = (i) => ((S.still || S.hdFull) && S.hdf.get(i)) || null;
+    S.kill = () => { if (S.dead) return; S.dead = true; clearTimeout(S.timer); for (const [im, fin] of [...S.fly]) { im.onload = im.onerror = null; im.src = ''; fin(false); }
+      const k = live.indexOf(S); if (k >= 0) live.splice(k, 1); S.hdf.clear(); pump(); };
+    live.push(S); kick(); return S;
+  }
+  return { seq, kick, live, get busy() { return act + hdAct; } };
+})();
+
 
 /* ---------- Scroll films: canvas frame sequences (never <video>), loaded coarse to fine, drawn only when the frame changes.
    Round 5: frame sets live in img/film5/ and are described in img/film5/FILMS.json. A film switches on by itself:
@@ -1134,7 +1208,7 @@ const isMobile = () => innerWidth < 768;
    notch or a flick becomes a glide. Frames are blended only where FILMS.json says the camera is locked. ---------- */
 const FMETA = window.__FILMS || {};
 const FROOT = '../../img/film5/';
-const TAU = .11;
+const TAU = .045;   /* a short ease: wheel notches glide, the picture stays with the finger (was .11, which trailed by half a second) */
 class Film {
   constructor(el, o = {}) {
     this.el = el; this.name = el.dataset.film; this.can = el.querySelector('canvas'); this.ctx = this.can.getContext('2d');
@@ -1161,24 +1235,15 @@ class Film {
     if (this.state || !this.info) return; this.state = 1; const I = this.info, gen = ++this.gen;
     this.por = this.portrait();   /* the set is picked by screen shape (skill rule): portrait screens get the 9:16 window */
     this.base = FROOT + (this.por && I.m ? I.m : I.d) + '/'; this.hdBase = this.por ? (I.mh && FROOT + I.mh + '/') : (I.dh && FROOT + I.dh + '/');
-    this.frames = new Array(this.N); this.loaded = 0; this.hd = 0; this.size();
-    const load = (i, base, hd) => new Promise((res) => {
-      if (gen !== this.gen || (!hd && this.frames[i])) return res();
-      const im = new Image(); im.decoding = 'async'; im.src = base + String(i).padStart(3, '0') + '.webp';
-      im.onload = () => (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { if (gen === this.gen) { this.frames[i] = im; hd ? this.hd++ : this.loaded++; if (Math.abs(i - this.fi) < 9) this.later(); } res(); });
-      im.onerror = res;
-    });
-    (async () => {
-      await load(Math.round(this.tgt), this.base); await load(0, this.base); await load(this.N - 1, this.base);
-      for (const st of [8, 4, 2, 1]) { const q = []; for (let i = 0; i < this.N; i += st) q.push(i); for (let k = 0; k < q.length; k += 6) { if (gen !== this.gen) return; await Promise.all(q.slice(k, k + 6).map((i) => load(i, this.base))); } }
-      const net = navigator.connection || {}, fw = this.por ? 720 : 1280, fh = this.por ? 1280 : 720;
-      if (!this.hdBase || net.saveData || /(^|-)2g|3g/.test(net.effectiveType || '') || /[?&]hd=0\b/.test(location.search) || Math.max(this.can.width / fw, this.can.height / fh) <= 1.1) return;
-      const seen = new Set(), q = [], add = (i) => { if (!seen.has(i)) { seen.add(i); q.push(i); } }; add(Math.round(this.fi));
-      for (const st of [8, 4, 2, 1]) for (let i = 0; i < this.N; i += st) add(i);
-      for (let k = 0; k < q.length; k += 4) { if (gen !== this.gen) return; await Promise.all(q.slice(k, k + 4).map((i) => load(i, this.hdBase, true))); }
-    })();
+    this.loaded = 0; this.hd = 0; this.size();
+    /* frames come from the page's one loader (FL): this film first while it is on screen, the next film down the page behind it;
+       light motion frames while the picture moves, the sharp frame only for the frame the visitor stops on */
+    const fw = this.por ? 720 : 1280, fh = this.por ? 1280 : 720, sharp = this.hdBase && Math.max(this.can.width / fw, this.can.height / fh) > 1.1;
+    const S = this.S = FL.seq({ el: this.el, n: this.N, sd: this.base, hd: sharp ? this.hdBase : null, focus: Math.round(this.tgt),
+      on: (i, hd) => { if (gen !== this.gen) return; this.loaded = S.loaded; this.hd = S.hdn; if (hd || S.loaded < 3 || Math.abs(i - this.fi) < 9) { this.key = ''; this.later(); } } });
+    this.frames = S.frames;
   }
-  stop() { this.gen++; this.state = 0; this.frames = []; this.loaded = 0; this.key = ''; }
+  stop() { this.gen++; this.state = 0; if (this.S) { this.S.kill(); this.S = null; } this.frames = []; this.loaded = 0; this.key = ''; }
   later() { if (this._q) return; this._q = true; requestAnimationFrame(() => { this._q = false; this.draw(); }); }
   near(i) { const f = this.frames; if (f[i]) return f[i]; for (let d = 1; d < this.N; d++) { if (f[i - d]) return f[i - d]; if (f[i + d]) return f[i + d]; } return null; }
   /* fp: 0..1 through the film, or pass a frame number with frame(). The drawn frame eases toward it. */
@@ -1198,8 +1263,10 @@ class Film {
   draw() {
     if (!this.state || !this.can.width) return;
     const blend = this.fi >= this.blendFrom, i0 = blend ? Math.floor(this.fi) : Math.round(this.fi), t = blend ? this.fi - i0 : 0;
-    const a = this.near(i0), b = t > .02 ? this.near(Math.min(this.N - 1, i0 + 1)) : null; if (!a) return;
-    const key = i0 + '|' + t.toFixed(2) + '|' + this.loaded + '|' + this.hd + '|' + this.can.width; if (key === this.key) return; this.key = key; this.draws++;
+    const S = this.S; if (S) S.touch(this.fi, blend);
+    const g = (i) => (S && S.pick(i)) || this.near(i);
+    const a = g(i0), b = t > .02 ? g(Math.min(this.N - 1, i0 + 1)) : null; if (!a) return;
+    const key = i0 + '|' + t.toFixed(2) + '|' + this.loaded + '|' + this.hd + '|' + this.can.width + '|' + (S && S.still ? 1 : 0); if (key === this.key) return; this.key = key; this.draws++;
     const c = this.ctx, A = this.por ? this.anchM : this.anch, cw = this.can.width, ch = this.can.height, fit = this.el.dataset.fit === 'contain' ? Math.min : Math.max;
     const put = (im, al) => { const s = fit(cw / im.naturalWidth, ch / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s; c.globalAlpha = al; c.drawImage(im, (cw - w) * A[0], (ch - h) * A[1], w, h); };
     if (this.el.dataset.fit === 'contain') c.clearRect(0, 0, cw, ch);
@@ -1212,11 +1279,11 @@ $$('.film[data-film]').forEach((el) => { const f = new Film(el, { blendFrom: el.
 const film = (name) => (films[name] || []).find((f) => f.el.offsetParent !== null || getComputedStyle(f.el).display !== 'none') || (films[name] || [])[0];
 const allFilms = () => Object.values(films).flat();
 window.__films = films;
-/* load a film when it comes within two and a half screens, drop its frames once it is three or four screens away (phones keep one or two sets in memory) */
+/* start a film when it comes within six screens (the loader fetches the one on screen first, then the next one down), drop its frames once it is well past */
 function filmsNear() {
   const vh = innerHeight;
   for (const f of allFilms()) { if (!f.ok) continue; if (f.el.offsetParent === null && getComputedStyle(f.el).display === 'none') { if (f.state) f.stop(); continue; }
-    const r = f.el.getBoundingClientRect(), nr = +(f.el.dataset.near || 2.5), near = r.bottom > -1.5 * vh && r.top < nr * vh, far = r.bottom < -3 * vh || r.top > (nr + 1.5) * vh;
+    const r = f.el.getBoundingClientRect(), nr = +(f.el.dataset.near || 6), near = r.bottom > -1.5 * vh && r.top < nr * vh, far = r.bottom < -3 * vh || r.top > (nr + 3) * vh;
     if (near && !f.state) f.start(); else if (far && f.state) f.stop(); }
 }
 /* films that land after the build: read FILMS.json once, probe the first frame of each listed set, then wire it */
