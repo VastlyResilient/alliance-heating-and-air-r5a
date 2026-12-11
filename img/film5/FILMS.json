@@ -1,0 +1,2046 @@
+{
+ "about": "Alliance scroll films, round 5 (2026-12-11). Made by make-film-frames.py --n 120 from Flow Omni 1.2 Flash takes upscaled to 4K. Every set: 120 frames, NNN.webp (q64) + NNN.jpg, first/last.webp, poster.jpg, endblur.webp/jpg. -d 1280x720 full frame; -m 720x1280 phone window cut from the 4K frame along the path; -dh 1920x1080 and -mh 1080x1920 HD twins (WebP only). <name>-poster.jpg / -poster-m.jpg = first frame; <name>-end.jpg / -end-m.jpg = last frame. Logs: media/flow/FLOW.md Run 3 (helper A) and Run 4 (helper B).",
+ "films": {
+  "gauge": {
+   "frames": 120,
+   "folders": [
+    "gauge-d",
+    "gauge-m",
+    "gauge-dh",
+    "gauge-mh"
+   ],
+   "sizes": {
+    "d": "1280x720",
+    "m": "720x1280",
+    "dh": "1920x1080",
+    "mh": "1080x1920"
+   },
+   "webp_mb": {
+    "d": 14.1,
+    "m": 13.9
+   },
+   "stills": [
+    "gauge-poster.jpg",
+    "gauge-poster-m.jpg",
+    "gauge-end.jpg",
+    "gauge-end-m.jpg"
+   ],
+   "source": "Round 4 clips re-cut: media/flow/films/gauge-in-4k.mp4 (take t2) then gauge-sweep-4k.mp4 (take t3), joined with a 0.17 s crossfade (380 frames), 120 frames kept",
+   "path": [
+    [
+     0,
+     0.78
+    ],
+    [
+     15,
+     0.74
+    ],
+    [
+     33,
+     0.58
+    ],
+    [
+     51,
+     0.49
+    ],
+    [
+     119,
+     0.48
+    ]
+   ],
+   "camera": "travels 0-60 (snap to nearest frame), locked 61-119 (blending neighbours is fine)",
+   "stops": [
+    {
+     "frame": 60,
+     "what": "push-in ends; dial fills the frame, needle at far left on the stop pin"
+    },
+    {
+     "frame": 90,
+     "what": "needle settled straight up (sweep frames 66-90)"
+    }
+   ],
+   "tells": "The gauge on an Alliance line set: from cold (blue) to set (centre).",
+   "notes": "Bobby: 'absolutely phenomenal'; only smoother travel asked, so this is the same footage at 120 frames instead of 80, no magnetic steps. Frames 0-6 are nearly still; the push-in starts at frame 7 and runs to 60; 61-65 still; needle sweeps 66-90 with a tiny overshoot; still from 90. Phone window centred on the dial from frame 51.",
+   "flaws": "Same as round 4: the needle's short tail is a fat arrow that, in a still of frames 0-65, can read as pointing into the red."
+  },
+  "v3-room-w": {
+   "frames": 120,
+   "folders": [
+    "v3-room-w-d",
+    "v3-room-w-m",
+    "v3-room-w-dh",
+    "v3-room-w-mh"
+   ],
+   "sizes": {
+    "d": "1280x720",
+    "m": "720x1280",
+    "dh": "1920x1080",
+    "mh": "1080x1920"
+   },
+   "webp_mb": {
+    "d": 2.3,
+    "m": 2.3,
+    "dh": 4.1,
+    "mh": 3.7
+   },
+   "stills": [
+    "v3-room-w-poster.jpg",
+    "v3-room-w-poster-m.jpg",
+    "v3-room-w-end.jpg",
+    "v3-room-w-end-m.jpg"
+   ],
+   "path": [
+    [
+     0,
+     0.2
+    ],
+    [
+     30,
+     0.26
+    ],
+    [
+     52,
+     0.77
+    ],
+    [
+     72,
+     0.68
+    ],
+    [
+     84,
+     0.55
+    ],
+    [
+     94,
+     0.5
+    ],
+    [
+     119,
+     0.5
+    ]
+   ],
+   "source": "media/flow/films5/v3-room-w-4k-clean.mp4 = Flow take t3 (asset 5484791d) 4K upscale media/flow/films5/v3-room-w-4k.mp4 with the lettering painted out of the thermostat glass in every frame (tracked face, red pixels inpainted; per-frame track in media/flow/paths5/v3-room-w-face-track.json). Keyframes gen5/v3-room-w-0.jpg -> v3-room-w-1.jpg",
+   "camera": "travels the whole film (snap to nearest frame, do not blend)",
+   "wordmark": "wordmark removed from the glass; the page draws it",
+   "stops": [
+    {
+     "frame": 0,
+     "what": "wide living room; phone window opens on the snowy window, radiator and navy sofa"
+    },
+    {
+     "frame": 52,
+     "what": "phone window has travelled right to the thermostat"
+    },
+    {
+     "frame": 94,
+     "what": "push-in arrived; thermostat centred"
+    },
+    {
+     "frame": 119,
+     "what": "end: thermostat centred, square on, blank black glass (no lettering)"
+    }
+   ],
+   "thermostat": {
+    "cutout": "v3-thermostat.png (2000x2000 RGBA, alpha outside the aluminium ring) and v3-thermostat.jpg (same square with the wall), cut 1:1 from the last frame of the cleaned 4K clip; glass is blank",
+    "cutout_face": {
+     "cx": 0.4998,
+     "cy": 0.4999,
+     "r": 0.265,
+     "ring_outer_r": 0.279,
+     "note": "fractions of the 2000px square"
+    },
+    "last_frame_full": {
+     "cx": 0.4996,
+     "cy": 0.5008,
+     "r_of_width": 0.1381,
+     "r_of_height": 0.2456,
+     "ring_outer_r_of_width": 0.1454,
+     "note": "measured on the cleaned last 4K frame (glass edge)"
+    },
+    "last_frame_phone_window": {
+     "cx": 0.4996,
+     "cy": 0.5008,
+     "r_of_width": 0.4366,
+     "r_of_height": 0.2456,
+     "note": "window x=0.50 at frame 119"
+    },
+    "face_every_10_frames": [
+     {
+      "frame": 0,
+      "full": {
+       "cx": 0.7917,
+       "cy": 0.3296,
+       "r_w": 0.0292,
+       "r_h": 0.0519
+      },
+      "phone": {
+       "cx": 2.07,
+       "cy": 0.3296,
+       "r_w": 0.0922,
+       "r_h": 0.0519
+      }
+     },
+     {
+      "frame": 10,
+      "full": {
+       "cx": 0.7943,
+       "cy": 0.3278,
+       "r_w": 0.0302,
+       "r_h": 0.0537
+      },
+      "phone": {
+       "cx": 2.0444,
+       "cy": 0.3278,
+       "r_w": 0.0955,
+       "r_h": 0.0537
+      }
+     },
+     {
+      "frame": 20,
+      "full": {
+       "cx": 0.7979,
+       "cy": 0.325,
+       "r_w": 0.0328,
+       "r_h": 0.0583
+      },
+      "phone": {
+       "cx": 1.9934,
+       "cy": 0.325,
+       "r_w": 0.1037,
+       "r_h": 0.0583
+      }
+     },
+     {
+      "frame": 30,
+      "full": {
+       "cx": 0.7984,
+       "cy": 0.3231,
+       "r_w": 0.037,
+       "r_h": 0.0657
+      },
+      "phone": {
+       "cx": 1.9621,
+       "cy": 0.3231,
+       "r_w": 0.1169,
+       "r_h": 0.0657
+      }
+     },
+     {
+      "frame": 40,
+      "full": {
+       "cx": 0.7849,
+       "cy": 0.3278,
+       "r_w": 0.0437,
+       "r_h": 0.0778
+      },
+      "phone": {
+       "cx": 1.4428,
+       "cy": 0.3278,
+       "r_w": 0.1383,
+       "r_h": 0.0778
+      }
+     },
+     {
+      "frame": 50,
+      "full": {
+       "cx": 0.7521,
+       "cy": 0.3444,
+       "r_w": 0.0552,
+       "r_h": 0.0981
+      },
+      "phone": {
+       "cx": 0.7391,
+       "cy": 0.3444,
+       "r_w": 0.1745,
+       "r_h": 0.0981
+      }
+     },
+     {
+      "frame": 60,
+      "full": {
+       "cx": 0.6974,
+       "cy": 0.375,
+       "r_w": 0.0724,
+       "r_h": 0.1287
+      },
+      "phone": {
+       "cx": 0.6091,
+       "cy": 0.375,
+       "r_w": 0.2288,
+       "r_h": 0.1287
+      }
+     },
+     {
+      "frame": 70,
+      "full": {
+       "cx": 0.6245,
+       "cy": 0.4194,
+       "r_w": 0.0953,
+       "r_h": 0.1694
+      },
+      "phone": {
+       "cx": 0.4988,
+       "cy": 0.4194,
+       "r_w": 0.3012,
+       "r_h": 0.1694
+      }
+     },
+     {
+      "frame": 80,
+      "full": {
+       "cx": 0.5495,
+       "cy": 0.4676,
+       "r_w": 0.1203,
+       "r_h": 0.2139
+      },
+      "phone": {
+       "cx": 0.4757,
+       "cy": 0.4676,
+       "r_w": 0.3802,
+       "r_h": 0.2139
+      }
+     },
+     {
+      "frame": 90,
+      "full": {
+       "cx": 0.5083,
+       "cy": 0.4944,
+       "r_w": 0.1354,
+       "r_h": 0.2407
+      },
+      "phone": {
+       "cx": 0.4881,
+       "cy": 0.4944,
+       "r_w": 0.428,
+       "r_h": 0.2407
+      }
+     },
+     {
+      "frame": 100,
+      "full": {
+       "cx": 0.5,
+       "cy": 0.4991,
+       "r_w": 0.14,
+       "r_h": 0.2489
+      },
+      "phone": {
+       "cx": 0.5004,
+       "cy": 0.4991,
+       "r_w": 0.4425,
+       "r_h": 0.2489
+      }
+     },
+     {
+      "frame": 110,
+      "full": {
+       "cx": 0.5,
+       "cy": 0.5,
+       "r_w": 0.1408,
+       "r_h": 0.2504
+      },
+      "phone": {
+       "cx": 0.5004,
+       "cy": 0.5,
+       "r_w": 0.4451,
+       "r_h": 0.2504
+      }
+     },
+     {
+      "frame": 119,
+      "full": {
+       "cx": 0.5,
+       "cy": 0.5,
+       "r_w": 0.1385,
+       "r_h": 0.2463
+      },
+      "phone": {
+       "cx": 0.5004,
+       "cy": 0.5,
+       "r_w": 0.4379,
+       "r_h": 0.2463
+      }
+     }
+    ],
+    "face_note": "Glass centre and radius per frame (from tracking, about +/-3% on the radius). full = fractions of the 16:9 frame; phone = fractions of the 9:16 window (cx outside 0..1 means the thermostat is outside the phone window, frames 0-45). r_w = radius / width, r_h = radius / height."
+   },
+   "tells": "This is your home on a cold morning, and the thermostat on the wall is where you tell Alliance what is wrong.",
+   "notes": "Lead's fix (Dec 11 afternoon): the film drew the word as 'ALDMACE' until about frame 60, so the word is painted out of the glass in all 192 source frames and the page draws the wordmark. Checked at native 4K at source frames 0, 48, 96, 145, 191 (set frames 0, 30, 60, 90, 119): no letters, no patch, ring intact; an automatic red-pixel count over the tracked face is 0 in every frame. Phone path retuned: frames 0-30 show the window, radiator and sofa, travels right 30-52, follows the thermostat to the centre by 94.",
+   "flaws": "The snowy garden outside the window changes (bare trees to evergreens) during the move; the room's window reappears at the left edge late in the move (geometry is loose but reads as a camera turn); a faint vertical seam on the wall around set frame 75. Other takes rejected: t2 adds a picture frame on the wall, t1/t4 show smoke-like wisps over the sofa."
+  },
+  "hp-open": {
+   "frames": 120,
+   "folders": [
+    "hp-open-d",
+    "hp-open-m",
+    "hp-open-dh",
+    "hp-open-mh"
+   ],
+   "sizes": {
+    "d": "1280x720",
+    "m": "720x1280",
+    "dh": "1920x1080",
+    "mh": "1080x1920"
+   },
+   "webp_mb": {
+    "d": 4.2,
+    "m": 8.0
+   },
+   "stills": [
+    "hp-open-poster.jpg",
+    "hp-open-poster-m.jpg",
+    "hp-open-end.jpg",
+    "hp-open-end-m.jpg"
+   ],
+   "keyframes": [
+    "gen5/hp-open-0.jpg",
+    "gen5/hp-open-1.jpg"
+   ],
+   "source": "media/flow/films5/hp-open-4k-plate.mp4 = take t4 (Flow 8458a735) 4K upscale with the ALLIANCE plate lettering re-composited from the end keyframe on frames 56-192 (media/flow/patch-plate-b.py). Raw 4K: hp-open-4k.mp4.",
+   "path": [
+    [
+     0,
+     0.5
+    ],
+    [
+     24,
+     0.5
+    ],
+    [
+     56,
+     0.55
+    ],
+    [
+     119,
+     0.55
+    ]
+   ],
+   "camera": "locked (blending neighbours is fine)",
+   "stops": [
+    {
+     "frame": 10,
+     "what": "unit still closed (frames 0-10 nearly still)"
+    },
+    {
+     "frame": 62,
+     "what": "fully apart; from here only tiny settling, parts hang still to 119"
+    }
+   ],
+   "tells": "This is what is inside the outdoor heat pump at your house, and what an Alliance technician looks at.",
+   "unit": "Modelled on Alliance's own job photo (mockups/img/condensers-four.jpg: American Standard Silver/Gold-style condensers, Polyslate grey cabinet). Maker's badge blank; ALLIANCE plate on the lower right of the front panel.",
+   "parts_last_frame": [
+    {
+     "part": "top cover with fan guard",
+     "label_hint": "Top cover and fan guard: the round black wire guard over the fan.",
+     "d": [
+      0.5,
+      0.17
+     ],
+     "m": [
+      0.392,
+      0.17
+     ]
+    },
+    {
+     "part": "fan",
+     "label_hint": "Fan: one aluminium propeller with three swept blades.",
+     "d": [
+      0.5,
+      0.3
+     ],
+     "m": [
+      0.392,
+      0.3
+     ]
+    },
+    {
+     "part": "fan motor",
+     "label_hint": "Fan motor: the small black motor that turns the fan.",
+     "d": [
+      0.5,
+      0.37
+     ],
+     "m": [
+      0.392,
+      0.37
+     ]
+    },
+    {
+     "part": "outdoor coil",
+     "label_hint": "Outdoor coil: aluminium tubes and fins wrapped round three sides; it gives off heat in summer and gathers it in winter.",
+     "d": [
+      0.42,
+      0.55
+     ],
+     "m": [
+      0.139,
+      0.55
+     ]
+    },
+    {
+     "part": "scroll compressor",
+     "label_hint": "Compressor: the black scroll compressor on rubber feet, the pump that moves the refrigerant.",
+     "d": [
+      0.5,
+      0.6
+     ],
+     "m": [
+      0.392,
+      0.6
+     ]
+    },
+    {
+     "part": "reversing valve",
+     "label_hint": "Reversing valve: the brass four-way valve with its solenoid; it switches the unit between heating and cooling.",
+     "d": [
+      0.55,
+      0.645
+     ],
+     "m": [
+      0.55,
+      0.645
+     ]
+    },
+    {
+     "part": "control panel",
+     "label_hint": "Control panel: contactor, run capacitor and the defrost control board.",
+     "d": [
+      0.61,
+      0.57
+     ],
+     "m": [
+      0.74,
+      0.57
+     ]
+    },
+    {
+     "part": "base pan",
+     "label_hint": "Base: the black composite base pan the unit stands on.",
+     "d": [
+      0.5,
+      0.82
+     ],
+     "m": [
+      0.392,
+      0.82
+     ]
+    },
+    {
+     "part": "louvred side panels",
+     "label_hint": "Louvred side panels that guard the coil, swung open.",
+     "d": [
+      0.31,
+      0.65
+     ],
+     "m": null
+    },
+    {
+     "part": "ALLIANCE plate",
+     "label_hint": "The ALLIANCE installer plate on the front panel.",
+     "d": [
+      0.725,
+      0.79
+     ],
+     "m": null
+    }
+   ],
+   "parts_note": "Positions are fractions of the frame (x from left, y from top) for the last frame (119). 'd' = full 16:9 frame, 'm' = the 9:16 phone window at path x 0.55 (null = outside the phone window). Labels are hints from the verified parts list in FLOW.md Run 4; write the page copy from that list.",
+   "flaws": "Frames ~18-26 (of 120): the fan motor rises out of the top of the compressor as one dark shape before separating (reads as the motor lifting off, but a sharp eye sees the two parts joined for a moment). The ALLIANCE plate is a composite from frame ~33 on (the film had re-lettered it ALLANCE); frames ~33-35 show a short soft blend while it fades in. The coil's open end shows silver aluminium hairpins (correct for an all-aluminium Spine Fin coil)."
+  },
+  "v1-arrive-w": {
+   "frames": 120,
+   "folders": [
+    "v1-arrive-w-d",
+    "v1-arrive-w-m",
+    "v1-arrive-w-dh",
+    "v1-arrive-w-mh"
+   ],
+   "sizes": {
+    "d": "1280x720",
+    "m": "720x1280",
+    "dh": "1920x1080",
+    "mh": "1080x1920"
+   },
+   "webp_mb": {
+    "d": 26.7,
+    "m": 20.1,
+    "dh": 52.4,
+    "mh": 32.3
+   },
+   "stills": [
+    "v1-arrive-w-poster.jpg",
+    "v1-arrive-w-poster-m.jpg",
+    "v1-arrive-w-end.jpg",
+    "v1-arrive-w-end-m.jpg"
+   ],
+   "path": [
+    [
+     0,
+     0.38
+    ],
+    [
+     40,
+     0.41
+    ],
+    [
+     80,
+     0.49
+    ],
+    [
+     119,
+     0.51
+    ]
+   ],
+   "source": "media/flow/films5/v1-arrive-w-4k-fix.mp4 = Flow take t3 (asset 2767a282) 4K upscale (v1-arrive-w-4k.mp4) with the van-wrap lettering replaced in source frames 0-100 (faded out 100-130) by the correct lettering from the start keyframe, tracked per frame (SIFT homography on the van side, smoothed). Keyframes gen5/v1-arrive-w-0.jpg -> v1-arrive-w-1.jpg (wrap copied from mockups/img/hd/van-street.jpg)",
+   "camera": "travels the whole film (dolly in; snap to nearest frame, do not blend)",
+   "stops": [
+    {
+     "frame": 0,
+     "what": "wide: white colonial, red door, van left-centre on the shovelled drive, snow, blue sky"
+    },
+    {
+     "frame": 119,
+     "what": "end: van side fills the frame, ALLIANCE logo and all wrap lines large and level, red door soft behind"
+    }
+   ],
+   "tells": "Alliance has arrived at a home like yours, on a bright winter morning.",
+   "notes": "The 4K upscale garbled the small wrap lines while the van is far (e.g. 'COMMEROAL MECHAIIICAL', 'CONDITIONIING', 'WWWALLIANCEHVAC NET' in source frames 0-~80); they are replaced from the keyframe, so every line now reads ALLIANCE / HEATING & AIR CONDITIONING / RESIDENTIAL - COMMERCIAL MECHANICAL CONTRACTORS / DESIGN - SALES - INSTALLATION - SERVICE / 203-335-9464 / WWW.ALLIANCEHVAC.NET in all frames (checked at native 4K at source frames 0, 48, 96, 145, 191). t3 picked: steadiest (median frame change 4.2, max 7.3, no jumps). Phone window follows the logo; at the end the logo is slightly wider than the 9:16 window.",
+   "flaws": "The camera swings from a front three-quarter view to near side-on during the push, so the van seems to turn slightly as it grows. In the patched frames the navy lines are a touch bluer than in the unpatched end frames (keyframe colour); the switch is faded over 30 source frames. Desktop WebP set is heavy (26.7 MB for 120 frames: snow and bare branches). The QR code is a redrawn pattern."
+  },
+  "house-1": {
+   "frames": 120,
+   "sizes": {
+    "d": "1280x720",
+    "m": "720x1280",
+    "dh": "1920x1080",
+    "mh": "1080x1920"
+   },
+   "camera": "travels (snap to nearest frame, do not blend)",
+   "folders": [
+    "house-1-d",
+    "house-1-m",
+    "house-1-dh",
+    "house-1-mh"
+   ],
+   "webp_mb": {
+    "d": 8.1,
+    "m": 6.3
+   },
+   "stills": [
+    "house-1-poster.jpg",
+    "house-1-poster-m.jpg",
+    "house-1-end.jpg",
+    "house-1-end-m.jpg"
+   ],
+   "keyframes": [
+    "gen5/house-0.jpg",
+    "gen5/house-1.jpg"
+   ],
+   "source": "media/flow/films5/house-1-4k.mp4 (take t1, Flow a6d7f142)",
+   "path": [
+    [
+     0,
+     0.5
+    ],
+    [
+     40,
+     0.6
+    ],
+    [
+     90,
+     0.88
+    ],
+    [
+     119,
+     0.93
+    ]
+   ],
+   "chain": "First of three: house-1 -> house-2 -> house-3. Its last frame is house-2's first frame (same keyframe), phone window x 0.93 at the join.",
+   "stops": [
+    {
+     "frame": 0,
+     "what": "whole model: open-front white colonial on an oak base, silver ALLIANCE van on the driveway, outdoor unit at the right"
+    },
+    {
+     "frame": 119,
+     "what": "basement: white wall-hung boiler on the right-hand wall with its copper pipes, water tank, round white duct"
+    }
+   ],
+   "tells": "Wherever the trouble is in your house, Alliance works there: here, the basement boiler.",
+   "flaws": "The camera glides down and in evenly; the model stays rigid. The van's side carries only the big ALLIANCE logo (the small lines of the real wrap are left off at this scale). The tiny outdoor unit has a blue badge at model scale (unreadable). Generated model, not a real customer's home."
+  },
+  "house-2": {
+   "frames": 120,
+   "sizes": {
+    "d": "1280x720",
+    "m": "720x1280",
+    "dh": "1920x1080",
+    "mh": "1080x1920"
+   },
+   "camera": "travels (snap to nearest frame, do not blend)",
+   "folders": [
+    "house-2-d",
+    "house-2-m",
+    "house-2-dh",
+    "house-2-mh"
+   ],
+   "webp_mb": {
+    "d": 5.3,
+    "m": 3.4
+   },
+   "stills": [
+    "house-2-poster.jpg",
+    "house-2-poster-m.jpg",
+    "house-2-end.jpg",
+    "house-2-end-m.jpg"
+   ],
+   "keyframes": [
+    "gen5/house-1.jpg",
+    "gen5/house-2.jpg"
+   ],
+   "source": "media/flow/films5/house-2-4k.mp4 (take t2, Flow b56b7a5e)",
+   "path": [
+    [
+     0,
+     0.93
+    ],
+    [
+     50,
+     0.93
+    ],
+    [
+     90,
+     0.84
+    ],
+    [
+     119,
+     0.82
+    ]
+   ],
+   "chain": "Second of three. Starts on house-1's last frame (window x 0.93), ends on house-3's first frame (window x 0.82).",
+   "stops": [
+    {
+     "frame": 119,
+     "what": "upstairs bedroom: slim white ductless wall unit high on the back wall, bed with two lamps, radiator"
+    }
+   ],
+   "tells": "Wherever the trouble is in your house, Alliance works there: here, cooling the upstairs bedroom.",
+   "flaws": "VISIBLE: as the camera rises past the ground floor (about frames 58-66) the living room dissolves into a slightly different living room (sofa becomes a navy sectional, a plant and TV appear); all four takes do this because the bedroom keyframe's ground-floor strip differs from the model's living room. Soft, about a quarter second, but a careful viewer will see a cross-fade. Otherwise steady."
+  },
+  "geo-down": {
+   "frames": 120,
+   "folders": [
+    "geo-down-d",
+    "geo-down-m",
+    "geo-down-dh",
+    "geo-down-mh"
+   ],
+   "sizes": {
+    "d": "1280x720",
+    "m": "720x1280",
+    "dh": "1920x1080",
+    "mh": "1080x1920"
+   },
+   "webp_mb": {
+    "d": 29.6,
+    "m": 23.8
+   },
+   "stills": [
+    "geo-down-poster.jpg",
+    "geo-down-poster-m.jpg",
+    "geo-down-end.jpg",
+    "geo-down-end-m.jpg"
+   ],
+   "keyframes": [
+    "gen/geo-yard.jpg (start, unchanged)",
+    "gen5/geo-down-1.jpg"
+   ],
+   "source": "media/flow/films5/geo-down-4k.mp4 (take t4, Flow 207c5012)",
+   "path": [
+    [
+     0,
+     0.2
+    ],
+    [
+     45,
+     0.28
+    ],
+    [
+     100,
+     0.64
+    ],
+    [
+     119,
+     0.68
+    ]
+   ],
+   "camera": "travels (the scene slides up as the ground opens; snap, do not blend)",
+   "stops": [
+    {
+     "frame": 0,
+     "what": "the meadow photo Bobby liked, unchanged"
+    },
+    {
+     "frame": 119,
+     "what": "cross-section: topsoil, subsoil, grey bedrock; two black pipes from under the house run under the lawn and down into two U-loops in boreholes"
+    }
+   ],
+   "tells": "The warmth in this house comes from the ground under its own lawn.",
+   "flaws": "Very heavy set (29.6 MB desktop / 23.8 MB phone WebP at 120 frames: leaf and grass detail); consider fewer frames or lower quality for this one. The first ~35 frames are the still meadow with only slight grass/leaf movement. The scene slides up rather than the camera truly descending (reads fine). On phones the house leaves the window before the pipes appear, so the link 'from this house' is clearer on desktop. Pipes carry a faint amber tint on the return side (as planned)."
+  },
+  "heat-a": {
+   "frames": 120,
+   "folders": [
+    "heat-a-d",
+    "heat-a-m",
+    "heat-a-dh",
+    "heat-a-mh"
+   ],
+   "sizes": {
+    "d": "1280x720",
+    "m": "720x1280",
+    "dh": "1920x1080",
+    "mh": "1080x1920"
+   },
+   "webp_mb": {
+    "d": 6.2,
+    "m": 9.6,
+    "dh": 11.7,
+    "mh": 15.8
+   },
+   "stills": [
+    "heat-a-poster.jpg",
+    "heat-a-poster-m.jpg",
+    "heat-a-end.jpg",
+    "heat-a-end-m.jpg"
+   ],
+   "path": [
+    [
+     0,
+     0.75
+    ],
+    [
+     119,
+     0.75
+    ]
+   ],
+   "source": "media/flow/films5/heat-a-4k.mp4 (Flow take t1, asset f825adf3, 4K upscale); keyframes gen5/heat-a-0.jpg -> heat-a-1.jpg",
+   "camera": "locked off with a very slow push-in (blending neighbouring frames is fine)",
+   "stops": [
+    {
+     "frame": 0,
+     "what": "cold bright room: frost ferns on the lower panes, red mug on the sill, white radiator"
+    },
+    {
+     "frame": 45,
+     "what": "frost mostly gone from the lower panes, steam rising from the mug"
+    },
+    {
+     "frame": 119,
+     "what": "clear glass with water beads, thin steam from the mug, wall beside the radiator a touch warmer"
+    }
+   ],
+   "tells": "Heat arriving in a cold room. Unmistakably heating.",
+   "notes": "Frost melts from the bottom up with running water streaks between frames ~10 and ~55 (of 120); steam rises from the red mug. Same brightness as the keyframes (mean luma ~140). Phone window sits on the window, mug and radiator.",
+   "flaws": "The steam from the mug is a visible white curl rather than a faint wisp and in a few frames drifts up across the glass. The room walls read slightly grey-beige rather than crisp white. Takes rejected: t2 and t4 send white wisps up from the radiator (reads as smoke), t3 has steam detached from the mug."
+  },
+  "cool-a": {
+   "frames": 120,
+   "folders": [
+    "cool-a-d",
+    "cool-a-m",
+    "cool-a-dh",
+    "cool-a-mh"
+   ],
+   "sizes": {
+    "d": "1280x720",
+    "m": "720x1280",
+    "dh": "1920x1080",
+    "mh": "1080x1920"
+   },
+   "webp_mb": {
+    "d": 7.5,
+    "m": 3.2,
+    "dh": 14.4,
+    "mh": 5.2
+   },
+   "stills": [
+    "cool-a-poster.jpg",
+    "cool-a-poster-m.jpg",
+    "cool-a-end.jpg",
+    "cool-a-end-m.jpg"
+   ],
+   "path": [
+    [
+     0,
+     0.57
+    ],
+    [
+     119,
+     0.57
+    ]
+   ],
+   "source": "media/flow/films5/cool-a-4k-fix.mp4 = Flow take t3 (asset 0ba3a0f7) 4K upscale (cool-a-4k.mp4) with the ALLIANCE plate on the wall unit replaced in every frame by the keyframe's correct plate (the upscale drew it as gibberish in all frames). Keyframes gen5/cool-a-0.jpg -> cool-a-1.jpg",
+   "camera": "locked off with a very slow push-in (blending neighbouring frames is fine)",
+   "stops": [
+    {
+     "frame": 0,
+     "what": "hot bright July room, wall unit with the ALLIANCE plate, sheer curtains hanging still"
+    },
+    {
+     "frame": 70,
+     "what": "curtain lifted furthest into the room"
+    },
+    {
+     "frame": 119,
+     "what": "curtain settling, unit running"
+    }
+   ],
+   "tells": "Cool air arriving on a hot July day. Unmistakably summer, unmistakably cooling.",
+   "notes": "Bright white shiplap room (mean luma ~174). The left curtain lifts into the room and settles; iced glass and hydrangeas on the table; sea through the window. Phone window holds the wall unit and the moving curtain.",
+   "flaws": "The vane is open from the first frames (the opening is small and early). The curtain lifts toward the room interior, so the breeze reads as coming in from the window rather than from the unit. The plate is a 2.7K keyframe crop pasted at 4K, a touch softer than its surroundings at native size. Takes rejected: t2 and t4 show visible mist beams from the unit and flying petals; t1 whips the curtain hard."
+  },
+  "special-a": {
+   "frames": 120,
+   "folders": [
+    "special-a-d",
+    "special-a-m",
+    "special-a-dh",
+    "special-a-mh"
+   ],
+   "sizes": {
+    "d": "1280x720",
+    "m": "720x1280",
+    "dh": "1920x1080",
+    "mh": "1080x1920"
+   },
+   "webp_mb": {
+    "d": 10.1,
+    "m": 11.1,
+    "dh": 20.4,
+    "mh": 19.1
+   },
+   "stills": [
+    "special-a-poster.jpg",
+    "special-a-poster-m.jpg",
+    "special-a-end.jpg",
+    "special-a-end-m.jpg"
+   ],
+   "path": [
+    [
+     0,
+     0.78
+    ],
+    [
+     119,
+     0.78
+    ]
+   ],
+   "source": "media/flow/films5/special-a-4k.mp4 (Flow take t1, asset db9facb3, 4K upscale); keyframes gen5/special-a-0.jpg -> special-a-1.jpg (pair differs only in the glass: outside the glass mean difference 0.6-1.3 of 255)",
+   "camera": "locked off (blending neighbouring frames is fine)",
+   "stops": [
+    {
+     "frame": 0,
+     "what": "glass wall fully fogged with condensation"
+    },
+    {
+     "frame": 60,
+     "what": "lower half clear, haze band higher up"
+    },
+    {
+     "frame": 119,
+     "what": "glass fully clear, sunlit green garden outside"
+    }
+   ],
+   "tells": "A room with a hard job (an indoor pool) kept dry and clear.",
+   "notes": "Pool, deck, loungers and ceiling stay put (drift outside the glass at most 2.7 of 255). Condensation clears from the bottom up, panel by panel, as briefed.",
+   "flaws": "The clearing edge is a fairly hard horizontal line in the far right panel around frames 35-60. The room reads a little cool-grey while the glass is fogged. Takes rejected: t2 and t4 show an orange glow and smoke at the floor grille."
+  },
+  "house-3": {
+   "frames": 120,
+   "folders": [
+    "house-3-d",
+    "house-3-m",
+    "house-3-dh",
+    "house-3-mh"
+   ],
+   "sizes": {
+    "d": "1280x720",
+    "m": "720x1280",
+    "dh": "1920x1080",
+    "mh": "1080x1920"
+   },
+   "webp_mb": {
+    "d": 5.9,
+    "m": 4.9
+   },
+   "stills": [
+    "house-3-poster.jpg",
+    "house-3-poster-m.jpg",
+    "house-3-end.jpg",
+    "house-3-end-m.jpg"
+   ],
+   "keyframes": [
+    "gen5/house-2.jpg",
+    "gen5/house-3.jpg"
+   ],
+   "source": "media/flow/films5/house-3-4k.mp4 (take t2, Flow 5a0383d8)",
+   "path": [
+    [
+     0,
+     0.82
+    ],
+    [
+     30,
+     0.84
+    ],
+    [
+     64,
+     0.92
+    ],
+    [
+     84,
+     0.74
+    ],
+    [
+     104,
+     0.58
+    ],
+    [
+     119,
+     0.5
+    ]
+   ],
+   "camera": "travels (snap, do not blend)",
+   "chain": "Third of three. Starts on house-2's last frame (window x 0.82).",
+   "stops": [
+    {
+     "frame": 119,
+     "what": "the small grey outdoor heat pump on its pad beside the house, the silver ALLIANCE van soft behind"
+    }
+   ],
+   "tells": "Wherever the trouble is in your house, Alliance works there: here, the outdoor unit.",
+   "flaws": "The camera trucks sideways past the bedroom, across a plain clapboard side wing (frames ~36-60 are just white wall and a shuttered window), then round to the unit. Steady, no dissolves. The van's side shows the big ALLIANCE logo only. The outdoor unit is generic (not modelled on the American Standard units). Small warning labels on the unit are unreadable."
+  },
+  "heat-b": {
+   "frames": 120,
+   "folders": [
+    "heat-b-d",
+    "heat-b-m",
+    "heat-b-dh",
+    "heat-b-mh"
+   ],
+   "sizes": {
+    "d": "1280x720",
+    "m": "720x1280",
+    "dh": "1920x1080",
+    "mh": "1080x1920"
+   },
+   "webp_mb": {
+    "d": 3.2,
+    "m": 3.1
+   },
+   "stills": [
+    "heat-b-poster.jpg",
+    "heat-b-poster-m.jpg",
+    "heat-b-end.jpg",
+    "heat-b-end-m.jpg"
+   ],
+   "keyframes": [
+    "gen5/heat-b-0.jpg",
+    "gen5/heat-b-1.jpg"
+   ],
+   "source": "media/flow/films5/heat-b-4k.mp4 (take t1, Flow 92378451)",
+   "path": [
+    [
+     0,
+     0.6
+    ],
+    [
+     60,
+     0.6
+    ],
+    [
+     119,
+     0.6
+    ]
+   ],
+   "camera": "travels (snap, do not blend)",
+   "stops": [
+    {
+     "frame": 62,
+     "what": "camera close on the boiler front, flame window still dark"
+    },
+    {
+     "frame": 80,
+     "what": "burner lit; steady blue flames from about here to the end"
+    }
+   ],
+   "tells": "A boiler Alliance fitted, lighting: heating, seen at the machine.",
+   "flaws": "At ignition (about frames 74-78) a short yellow-orange flare shows inside the glass before it settles to blue, and later a few yellow flame tips flicker; all inside the window, nothing outside it. One small exposure pop in the window glass around frame 67. A round flame window on the front panel of a wall-hung condensing boiler is a stylised touch (most real ones hide the burner); the boiler is generic, not a specific model, with a blank badge and the ALLIANCE plate."
+  },
+  "boiler-open": {
+   "frames": 120,
+   "folders": [
+    "boiler-open-d",
+    "boiler-open-m",
+    "boiler-open-dh",
+    "boiler-open-mh"
+   ],
+   "sizes": {
+    "d": "1280x720",
+    "m": "720x1280",
+    "dh": "1920x1080",
+    "mh": "1080x1920"
+   },
+   "stills": [
+    "boiler-open-poster.jpg",
+    "boiler-open-poster-m.jpg",
+    "boiler-open-end.jpg",
+    "boiler-open-end-m.jpg"
+   ],
+   "keyframes": [
+    "gen5/boiler-open-0.jpg",
+    "gen5/boiler-open-1.jpg"
+   ],
+   "source": "media/flow/films5/boiler-open-4k.mp4 (take t1, Flow 8ddd754c)",
+   "path": [
+    [
+     0,
+     0.5
+    ],
+    [
+     30,
+     0.5
+    ],
+    [
+     70,
+     0.55
+    ],
+    [
+     119,
+     0.55
+    ]
+   ],
+   "camera": "locked (blending neighbours is fine)",
+   "unit": "Floor-standing commercial condensing fire-tube boiler, the type in Alliance's own photo mockups/img/boiler-room-white.jpg (Lochinvar FTXL look: charcoal cabinet, black top hood, colour display). Maker's badges blank; ALLIANCE plate on the front panel.",
+   "parts_last_frame": [
+    {
+     "part": "top hood",
+     "label_hint": "Top hood: the hinged black top that opens for service (the control sits in its front).",
+     "d": [
+      0.5,
+      0.15
+     ],
+     "m": [
+      0.392,
+      0.15
+     ]
+    },
+    {
+     "part": "combustion blower",
+     "label_hint": "Blower: the fan that pushes the gas and air mix into the burner.",
+     "d": [
+      0.485,
+      0.31
+     ],
+     "m": [
+      0.345,
+      0.31
+     ]
+    },
+    {
+     "part": "gas valve",
+     "label_hint": "Gas valve: bolted to the blower; it meters the gas to match the air.",
+     "d": [
+      0.545,
+      0.31
+     ],
+     "m": [
+      0.534,
+      0.31
+     ]
+    },
+    {
+     "part": "burner",
+     "label_hint": "Burner: a metal-fibre mesh cylinder under its burner door; it fires downward into the heat exchanger.",
+     "d": [
+      0.5,
+      0.44
+     ],
+     "m": [
+      0.392,
+      0.44
+     ]
+    },
+    {
+     "part": "heat exchanger",
+     "label_hint": "Heat exchanger: the stainless steel fire-tube vessel where the flue gas heats the boiler water.",
+     "d": [
+      0.5,
+      0.68
+     ],
+     "m": [
+      0.392,
+      0.68
+     ]
+    },
+    {
+     "part": "water connections",
+     "label_hint": "Water connections at the top back of the heat exchanger.",
+     "d": [
+      0.52,
+      0.52
+     ],
+     "m": [
+      0.455,
+      0.52
+     ]
+    },
+    {
+     "part": "control module",
+     "label_hint": "Control: the colour display, dial and control board.",
+     "d": [
+      0.67,
+      0.45
+     ],
+     "m": [
+      0.929,
+      0.45
+     ]
+    },
+    {
+     "part": "condensate trap",
+     "label_hint": "Condensate trap: drains the water that condenses out of the flue gas.",
+     "d": [
+      0.41,
+      0.76
+     ],
+     "m": [
+      0.108,
+      0.76
+     ]
+    },
+    {
+     "part": "base",
+     "label_hint": "Base frame.",
+     "d": [
+      0.5,
+      0.87
+     ],
+     "m": [
+      0.392,
+      0.87
+     ]
+    },
+    {
+     "part": "front panel and ALLIANCE plate",
+     "label_hint": "Front cabinet panel with the ALLIANCE plate.",
+     "d": [
+      0.29,
+      0.66
+     ],
+     "m": null
+    },
+    {
+     "part": "side panels",
+     "label_hint": "Side cabinet panels.",
+     "d": [
+      0.77,
+      0.63
+     ],
+     "m": null
+    }
+   ],
+   "parts_note": "Fractions of the last frame (x from left, y from top); 'm' = phone window at path x 0.55 (null = outside it).",
+   "tells": "What is inside a high-efficiency gas boiler like the ones Alliance installs.",
+   "flaws": "Between about frames 20 and 45 (of 120) two copper pipe stubs and a short white vent stub float behind the rising hood and then fade out; they are not in the end frame (the real water and vent connections are at the back of the boiler). The control display starts in the hood and slides out to the right, which is right for this boiler type. The ALLIANCE plate reads correctly throughout. Pipe stubs on the closed unit (first frame) disappear as it opens.",
+   "webp_mb": {
+    "d": 2.5,
+    "m": 3.8
+   }
+  },
+  "special-b": {
+   "frames": 120,
+   "folders": [
+    "special-b-d",
+    "special-b-m",
+    "special-b-dh",
+    "special-b-mh"
+   ],
+   "sizes": {
+    "d": "1280x720",
+    "m": "720x1280",
+    "dh": "1920x1080",
+    "mh": "1080x1920"
+   },
+   "stills": [
+    "special-b-poster.jpg",
+    "special-b-poster-m.jpg",
+    "special-b-end.jpg",
+    "special-b-end-m.jpg"
+   ],
+   "keyframes": [
+    "gen5/special-b-0.jpg",
+    "gen5/special-b-1.jpg"
+   ],
+   "webp_mb": {
+    "d": 8.6,
+    "m": 8.2
+   },
+   "source": "media/flow/films5/special-b-4k.mp4 (take t1, Flow 8f8e2616)",
+   "path": [
+    [
+     0,
+     0.6
+    ],
+    [
+     60,
+     0.55
+    ],
+    [
+     119,
+     0.5
+    ]
+   ],
+   "camera": "travels (snap, do not blend)",
+   "stops": [
+    {
+     "frame": 119,
+     "what": "glass wine room square on, glass clear, racks crisp"
+    }
+   ],
+   "tells": "A climate-controlled wine room: the glass clears as the room reaches its set temperature and humidity.",
+   "flaws": "The fog on the lower glass clears by a short cross-fade around frames 60-68 rather than evenly upward; for 2-3 frames near 64 the bottle racks look doubled. The red book and table leave frame early. Bottle labels are unreadable smudges (by design)."
+  },
+  "braze": {
+   "frames": 120,
+   "folders": [
+    "braze-d",
+    "braze-m",
+    "braze-dh",
+    "braze-mh"
+   ],
+   "sizes": {
+    "d": "1280x720",
+    "m": "720x1280",
+    "dh": "1920x1080",
+    "mh": "1080x1920"
+   },
+   "stills": [
+    "braze-poster.jpg",
+    "braze-poster-m.jpg",
+    "braze-end.jpg",
+    "braze-end-m.jpg"
+   ],
+   "keyframes": [
+    "gen5/braze-0.jpg",
+    "gen5/braze-1.jpg"
+   ],
+   "webp_mb": {
+    "d": 4.6,
+    "m": 6.4
+   },
+   "source": "media/flow/films5/braze-4k.mp4 (take t4, Flow e81d889b)",
+   "path": [
+    [
+     0,
+     0.5
+    ],
+    [
+     119,
+     0.5
+    ]
+   ],
+   "camera": "locked (blending neighbours is fine)",
+   "stops": [
+    {
+     "frame": 0,
+     "what": "coupling glowing orange just after brazing"
+    },
+    {
+     "frame": 45,
+     "what": "glow gone; clean bright copper with heat tint and even silver braze lines"
+    }
+   ],
+   "tells": "A brazed copper joint done right: clean, even, sealed.",
+   "flaws": "The glow fades in about the first third, then the frame is almost still (good for a hold). Heat-tint rainbow bands are a little stronger than on most real joints. No torch, no hands."
+  },
+  "v3-room-s": {
+   "frames": 120,
+   "folders": [
+    "v3-room-s-d",
+    "v3-room-s-m",
+    "v3-room-s-dh",
+    "v3-room-s-mh"
+   ],
+   "sizes": {
+    "d": "1280x720",
+    "m": "720x1280",
+    "dh": "1920x1080",
+    "mh": "1080x1920"
+   },
+   "webp_mb": {
+    "d": 2.6,
+    "m": 2.1,
+    "dh": 4.6,
+    "mh": 3.5
+   },
+   "stills": [
+    "v3-room-s-poster.jpg",
+    "v3-room-s-poster-m.jpg",
+    "v3-room-s-end.jpg",
+    "v3-room-s-end-m.jpg"
+   ],
+   "path": [
+    [
+     0,
+     0.2
+    ],
+    [
+     24,
+     0.26
+    ],
+    [
+     44,
+     0.76
+    ],
+    [
+     56,
+     0.69
+    ],
+    [
+     72,
+     0.59
+    ],
+    [
+     88,
+     0.51
+    ],
+    [
+     96,
+     0.5
+    ],
+    [
+     119,
+     0.5
+    ]
+   ],
+   "source": "media/flow/films5/v3-room-s-4k-clean.mp4 = Flow take t4 (asset e082dd81) 4K upscale (v3-room-s-4k.mp4) with the lettering painted out of the thermostat glass in every frame (per-frame track media/flow/paths5/v3-room-s-face-track.json). Keyframes gen5/v3-room-s-0.jpg -> v3-room-s-1.jpg (July edits of the winter pair)",
+   "camera": "travels the whole film (snap to nearest frame, do not blend)",
+   "wordmark": "wordmark removed from the glass; the page draws it",
+   "stops": [
+    {
+     "frame": 0,
+     "what": "summer living room; phone window opens on the garden window, radiator, side table with iced water and the navy sofa"
+    },
+    {
+     "frame": 44,
+     "what": "phone window has travelled right to the thermostat"
+    },
+    {
+     "frame": 96,
+     "what": "push-in arrived; thermostat centred"
+    },
+    {
+     "frame": 119,
+     "what": "end: thermostat centred, blank black glass"
+    }
+   ],
+   "thermostat": {
+    "last_frame_full": {
+     "cx": 0.4993,
+     "cy": 0.5014,
+     "r_of_width": 0.1384,
+     "r_of_height": 0.246,
+     "note": "measured on the cleaned last 4K frame (glass edge)"
+    },
+    "last_frame_phone_window": {
+     "cx": 0.4996,
+     "cy": 0.5014,
+     "r_of_width": 0.4373,
+     "r_of_height": 0.246
+    },
+    "face_every_10_frames": [
+     {
+      "frame": 0,
+      "full": {
+       "cx": 0.7917,
+       "cy": 0.3306,
+       "r_w": 0.0297,
+       "r_h": 0.0528
+      },
+      "phone": {
+       "cx": 2.07,
+       "cy": 0.3306,
+       "r_w": 0.0938,
+       "r_h": 0.0528
+      }
+     },
+     {
+      "frame": 10,
+      "full": {
+       "cx": 0.787,
+       "cy": 0.3287,
+       "r_w": 0.0307,
+       "r_h": 0.0546
+      },
+      "phone": {
+       "cx": 2.0066,
+       "cy": 0.3287,
+       "r_w": 0.0971,
+       "r_h": 0.0546
+      }
+     },
+     {
+      "frame": 20,
+      "full": {
+       "cx": 0.7719,
+       "cy": 0.3278,
+       "r_w": 0.0344,
+       "r_h": 0.0611
+      },
+      "phone": {
+       "cx": 1.8872,
+       "cy": 0.3278,
+       "r_w": 0.1086,
+       "r_h": 0.0611
+      }
+     },
+     {
+      "frame": 30,
+      "full": {
+       "cx": 0.7385,
+       "cy": 0.3352,
+       "r_w": 0.0417,
+       "r_h": 0.0741
+      },
+      "phone": {
+       "cx": 1.5391,
+       "cy": 0.3352,
+       "r_w": 0.1317,
+       "r_h": 0.0741
+      }
+     },
+     {
+      "frame": 40,
+      "full": {
+       "cx": 0.6932,
+       "cy": 0.3528,
+       "r_w": 0.0547,
+       "r_h": 0.0972
+      },
+      "phone": {
+       "cx": 0.6609,
+       "cy": 0.3528,
+       "r_w": 0.1728,
+       "r_h": 0.0972
+      }
+     },
+     {
+      "frame": 50,
+      "full": {
+       "cx": 0.6454,
+       "cy": 0.3866,
+       "r_w": 0.0738,
+       "r_h": 0.1311
+      },
+      "phone": {
+       "cx": 0.4737,
+       "cy": 0.3866,
+       "r_w": 0.2331,
+       "r_h": 0.1311
+      }
+     },
+     {
+      "frame": 60,
+      "full": {
+       "cx": 0.6143,
+       "cy": 0.424,
+       "r_w": 0.0955,
+       "r_h": 0.1698
+      },
+      "phone": {
+       "cx": 0.4847,
+       "cy": 0.424,
+       "r_w": 0.3018,
+       "r_h": 0.1698
+      }
+     },
+     {
+      "frame": 70,
+      "full": {
+       "cx": 0.5719,
+       "cy": 0.4583,
+       "r_w": 0.1151,
+       "r_h": 0.2046
+      },
+      "phone": {
+       "cx": 0.5235,
+       "cy": 0.4583,
+       "r_w": 0.3638,
+       "r_h": 0.2046
+      }
+     },
+     {
+      "frame": 80,
+      "full": {
+       "cx": 0.5318,
+       "cy": 0.4833,
+       "r_w": 0.1281,
+       "r_h": 0.2278
+      },
+      "phone": {
+       "cx": 0.4922,
+       "cy": 0.4833,
+       "r_w": 0.4049,
+       "r_h": 0.2278
+      }
+     },
+     {
+      "frame": 90,
+      "full": {
+       "cx": 0.5057,
+       "cy": 0.4972,
+       "r_w": 0.1359,
+       "r_h": 0.2417
+      },
+      "phone": {
+       "cx": 0.4996,
+       "cy": 0.4972,
+       "r_w": 0.4296,
+       "r_h": 0.2417
+      }
+     },
+     {
+      "frame": 100,
+      "full": {
+       "cx": 0.5,
+       "cy": 0.5,
+       "r_w": 0.1385,
+       "r_h": 0.2463
+      },
+      "phone": {
+       "cx": 0.5004,
+       "cy": 0.5,
+       "r_w": 0.4379,
+       "r_h": 0.2463
+      }
+     },
+     {
+      "frame": 110,
+      "full": {
+       "cx": 0.5,
+       "cy": 0.5,
+       "r_w": 0.1385,
+       "r_h": 0.2463
+      },
+      "phone": {
+       "cx": 0.5004,
+       "cy": 0.5,
+       "r_w": 0.4379,
+       "r_h": 0.2463
+      }
+     },
+     {
+      "frame": 119,
+      "full": {
+       "cx": 0.5,
+       "cy": 0.5,
+       "r_w": 0.1385,
+       "r_h": 0.2463
+      },
+      "phone": {
+       "cx": 0.5004,
+       "cy": 0.5,
+       "r_w": 0.4379,
+       "r_h": 0.2463
+      }
+     }
+    ],
+    "face_note": "Same format as v3-room-w. The end frame matches v3-room-w's end frame within 1 px of the face centre, so the same v3-thermostat cut-out serves both seasons."
+   },
+   "tells": "The same home on a hot July morning; the thermostat is where you tell Alliance what is wrong.",
+   "notes": "Picked t4 after inspecting frames 100-130 of all four takes at full size: t1, t2 and t3 cross-fade two room layouts mid-move (ghosted sofa, window and doubled lettering). The film first upscaled was t1 (50 credits, discarded) before that ghost was seen. Lettering painted out as in v3-room-w; red-pixel count over the tracked face is 0 in every frame; checked at native 4K at source frames 0, 24, 48, 70, 84, 100, 130, 191.",
+   "flaws": "Mid-move (set frames ~50-62) the glass reflects a window with a red-brick wall outside it that is not in the room. A faint vertical seam on the wall near set frame 55."
+  },
+  "dehum-open": {
+   "frames": 120,
+   "folders": [
+    "dehum-open-d",
+    "dehum-open-m",
+    "dehum-open-dh",
+    "dehum-open-mh"
+   ],
+   "sizes": {
+    "d": "1280x720",
+    "m": "720x1280",
+    "dh": "1920x1080",
+    "mh": "1080x1920"
+   },
+   "stills": [
+    "dehum-open-poster.jpg",
+    "dehum-open-poster-m.jpg",
+    "dehum-open-end.jpg",
+    "dehum-open-end-m.jpg"
+   ],
+   "keyframes": [
+    "gen5/dehum-open-0.jpg",
+    "gen5/dehum-open-1.jpg"
+   ],
+   "source": "media/flow/films5/dehum-open-4k.mp4 (take t1, Flow 98b1bed9)",
+   "path": [
+    [
+     0,
+     0.45
+    ],
+    [
+     40,
+     0.5
+    ],
+    [
+     119,
+     0.62
+    ]
+   ],
+   "camera": "locked (blending neighbours is fine)",
+   "unit": "Packaged indoor pool dehumidifier, the kind in Alliance's natatorium job photo (PoolPak-type: light grey two-section cabinet, side touchscreen, copper refrigerant and white PVC pool-water connections). Maker's name removed; ALLIANCE plate on the lower front panel.",
+   "parts_last_frame": [
+    {
+     "part": "filter rack",
+     "label_hint": "Air filters: clean the pool-room air before it is dried.",
+     "d": [
+      0.545,
+      0.32
+     ],
+     "m": [
+      0.383,
+      0.32
+     ]
+    },
+    {
+     "part": "evaporator coil and drain pan",
+     "label_hint": "Evaporator coil: chills the moist air so the water condenses out and drains away in the pan below.",
+     "d": [
+      0.64,
+      0.33
+     ],
+     "m": [
+      0.683,
+      0.33
+     ]
+    },
+    {
+     "part": "reheat coil",
+     "label_hint": "Reheat coil: warms the dried air back up with the heat taken from it, before it goes back to the pool room.",
+     "d": [
+      0.74,
+      0.33
+     ],
+     "m": null
+    },
+    {
+     "part": "supply blower",
+     "label_hint": "Supply blower: moves the air through the unit and back to the pool room.",
+     "d": [
+      0.84,
+      0.32
+     ],
+     "m": null
+    },
+    {
+     "part": "compressor",
+     "label_hint": "Compressor: pumps the refrigerant that carries the heat.",
+     "d": [
+      0.52,
+      0.74
+     ],
+     "m": [
+      0.304,
+      0.74
+     ]
+    },
+    {
+     "part": "pool water heater",
+     "label_hint": "Pool water heater: a copper coil that passes spare heat into the pool water (white pool-water pipes in and out).",
+     "d": [
+      0.61,
+      0.72
+     ],
+     "m": [
+      0.588,
+      0.72
+     ]
+    },
+    {
+     "part": "control panel and touchscreen",
+     "label_hint": "Controls: contactors, wiring and the touchscreen controller.",
+     "d": [
+      0.69,
+      0.73
+     ],
+     "m": [
+      0.841,
+      0.73
+     ]
+    },
+    {
+     "part": "access panels and ALLIANCE plate",
+     "label_hint": "Cabinet access panels; the lower front panel carries the ALLIANCE plate.",
+     "d": [
+      0.85,
+      0.79
+     ],
+     "m": null
+    },
+    {
+     "part": "cabinet with water and refrigerant connections",
+     "label_hint": "Cabinet with the refrigerant and pool-water connections at the side.",
+     "d": [
+      0.41,
+      0.55
+     ],
+     "m": null
+    }
+   ],
+   "parts_note": "Fractions of the last frame (x from left, y from top); 'm' = phone window at path x 0.62 (null = outside it).",
+   "tells": "What is inside the machine that keeps an indoor pool room dry, and how it reuses the heat.",
+   "flaws": "The upper-right access panel slides off the right edge and is gone by the end (the end frame shows two panels: one upper left, the lower right one with the plate). While the coils slide out (about frames 45-60) the blower passes behind that panel. The touchscreen is mounted on the control box instead of the cabinet side as in the photo. The pool water heater is drawn as an open copper coil; the real ones are enclosed tube-in-tube or plate exchangers. No remote condenser or receiver is shown.",
+   "webp_mb": {
+    "d": 3.1,
+    "m": 4.6
+   }
+  },
+  "v1-arrive-s": {
+   "frames": 120,
+   "folders": [
+    "v1-arrive-s-d",
+    "v1-arrive-s-m",
+    "v1-arrive-s-dh",
+    "v1-arrive-s-mh"
+   ],
+   "sizes": {
+    "d": "1280x720",
+    "m": "720x1280",
+    "dh": "1920x1080",
+    "mh": "1080x1920"
+   },
+   "webp_mb": {
+    "d": 31.9,
+    "m": 24.9,
+    "dh": 64.6,
+    "mh": 40.9
+   },
+   "stills": [
+    "v1-arrive-s-poster.jpg",
+    "v1-arrive-s-poster-m.jpg",
+    "v1-arrive-s-end.jpg",
+    "v1-arrive-s-end-m.jpg"
+   ],
+   "path": [
+    [
+     0,
+     0.38
+    ],
+    [
+     40,
+     0.41
+    ],
+    [
+     80,
+     0.49
+    ],
+    [
+     119,
+     0.51
+    ]
+   ],
+   "source": "media/flow/films5/v1-arrive-s-4k-fix.mp4 = Flow take t4 (asset 85b2c6ab) 4K upscale (v1-arrive-s-4k.mp4) with the wrap lettering replaced in source frames 0-100 (faded out 100-130) from the start keyframe, tracked per frame. Keyframes gen5/v1-arrive-s-0.jpg -> v1-arrive-s-1.jpg (July edits of the winter pair)",
+   "camera": "travels the whole film (snap to nearest frame, do not blend)",
+   "stops": [
+    {
+     "frame": 0,
+     "what": "summer street, van parked in front of the white colonial"
+    },
+    {
+     "frame": 119,
+     "what": "end: close on the van side, ALLIANCE wrap readable"
+    }
+   ],
+   "tells": "Alliance's van is already at your door on a hot July day.",
+   "notes": "Same move as v1-arrive-w in summer. The 4K upscale garbled the small wrap lines while the van is far (e.g. 'COMMEROAL', 'WWW.ALLIANCEHVAC.NE' with broken letters in source frames 0-~80); replaced from the keyframe. Checked at native 4K at source frames 0, 48, 96, 145, 191. Phone path copied from v1-arrive-w (follows the logo).",
+   "flaws": "Patched navy lines are slightly bluer than the unpatched end frames (faded over 30 frames). Summer keyframes are darker than winter (green shade, mean luma about 110). The QR code is a redrawn pattern."
+  },
+  "v2-season": {
+   "frames": 120,
+   "folders": [
+    "v2-season-d",
+    "v2-season-m",
+    "v2-season-dh",
+    "v2-season-mh"
+   ],
+   "sizes": {
+    "d": "1280x720",
+    "m": "720x1280",
+    "dh": "1920x1080",
+    "mh": "1080x1920"
+   },
+   "webp_mb": {
+    "d": 26.2,
+    "m": 22.9,
+    "dh": 58.1,
+    "mh": 42.2
+   },
+   "stills": [
+    "v2-season-poster.jpg",
+    "v2-season-poster-m.jpg",
+    "v2-season-end.jpg",
+    "v2-season-end-m.jpg"
+   ],
+   "path": [
+    [
+     0,
+     0.45
+    ],
+    [
+     119,
+     0.45
+    ]
+   ],
+   "source": "media/flow/films5/v2-season-4k-fix.mp4 = take t1 (asset f39138ca) 4K upscale (v2-season-4k.mp4) with the wrap lettering replaced in every frame (camera is locked; the lettering is aligned per frame by image registration). Keyframes gen5/v2-descend-w-0.jpg (winter, raised camera) -> gen5/v2-descend-s-0.jpg (the same view in July)",
+   "camera": "locked; the street changes from winter to summer",
+   "stops": [
+    {
+     "frame": 0,
+     "what": "snowy street, van in the drive"
+    },
+    {
+     "frame": 25,
+     "what": "snow starts to melt"
+    },
+    {
+     "frame": 45,
+     "what": "summer: green lawns, leaves on the trees"
+    },
+    {
+     "frame": 119,
+     "what": "end: summer street"
+    }
+   ],
+   "tells": "Whatever the season, the same van turns up at your house.",
+   "notes": "The change happens over source frames ~40-70 (set frames ~25-45); the rest holds still. t1 picked: gradual melt; t2 cross-fades with a ghost, t4 flashes at frame 88. The upscale garbled the small wrap lines in all frames (e.g. 'IGGRIER A ...'), so they are replaced from the corrected v2-descend-w frame 0.",
+   "flaws": "Most of the film is still; it needs a short scroll length. The snow-to-green change is a dissolve-like melt rather than a physical one."
+  },
+  "v2-descend-w": {
+   "frames": 120,
+   "folders": [
+    "v2-descend-w-d",
+    "v2-descend-w-m",
+    "v2-descend-w-dh",
+    "v2-descend-w-mh"
+   ],
+   "sizes": {
+    "d": "1280x720",
+    "m": "720x1280",
+    "dh": "1920x1080",
+    "mh": "1080x1920"
+   },
+   "webp_mb": {
+    "d": 23.0,
+    "m": 19.3,
+    "dh": 45.9,
+    "mh": 32.2
+   },
+   "stills": [
+    "v2-descend-w-poster.jpg",
+    "v2-descend-w-poster-m.jpg",
+    "v2-descend-w-end.jpg",
+    "v2-descend-w-end-m.jpg"
+   ],
+   "path": [
+    [
+     0,
+     0.5
+    ],
+    [
+     60,
+     0.49
+    ],
+    [
+     119,
+     0.52
+    ]
+   ],
+   "source": "media/flow/films5/v2-descend-w-4k-fix.mp4 = corrected submission take t4 (asset 03d587d0) 4K upscale (v2-descend-w-4k.mp4) with the wrap lettering replaced in all 192 frames from the end keyframe, tracked per frame. Keyframes gen5/v2-descend-w-0.jpg (made as an edit of the end keyframe, camera about 6 m up, van in the same spot) -> v2-descend-w-1.jpg",
+   "camera": "travels the whole film (snap to nearest frame, do not blend)",
+   "stops": [
+    {
+     "frame": 0,
+     "what": "high over the snowy street, van in the drive"
+    },
+    {
+     "frame": 119,
+     "what": "end: eye level beside the van, wrap readable"
+    }
+   ],
+   "tells": "From the street to your driveway: Alliance arrives at your house in the snow.",
+   "notes": "First submission (takes media/flow/films5/v2-descend-w-try1-t1..t4) rejected: in all four takes the van dissolves and reappears because the two keyframes had it in different places. The corrected submission keeps the van fixed and t4 is the cleanest. Its small wrap lines and phone number came out as gibberish (e.g. '200-080-8404'), so the correct lettering is tracked onto the van in every frame. Phone path keeps the ALLIANCE logo in the 9:16 window to the end.",
+   "flaws": "The patched lettering is pasted flat; at native 4K it is a touch sharper than the van paint around it in the first frames."
+  },
+  "v2-descend-s": {
+   "frames": 120,
+   "folders": [
+    "v2-descend-s-d",
+    "v2-descend-s-m",
+    "v2-descend-s-dh",
+    "v2-descend-s-mh"
+   ],
+   "sizes": {
+    "d": "1280x720",
+    "m": "720x1280",
+    "dh": "1920x1080",
+    "mh": "1080x1920"
+   },
+   "webp_mb": {
+    "d": 26.8,
+    "m": 21.7,
+    "dh": 55.5,
+    "mh": 37.1
+   },
+   "stills": [
+    "v2-descend-s-poster.jpg",
+    "v2-descend-s-poster-m.jpg",
+    "v2-descend-s-end.jpg",
+    "v2-descend-s-end-m.jpg"
+   ],
+   "path": [
+    [
+     0,
+     0.42
+    ],
+    [
+     60,
+     0.48
+    ],
+    [
+     119,
+     0.55
+    ]
+   ],
+   "source": "media/flow/films5/v2-descend-s-4k-fix.mp4 = take t4 (asset eef2dbc8) 4K upscale (v2-descend-s-4k.mp4) with the wrap lettering replaced in all 192 frames from the end keyframe (per-frame homographies, outliers dropped, gaps interpolated, frames 0-15 carried by frame-to-frame alignment). Keyframes gen5/v2-descend-s-0.jpg -> v2-descend-s-1.jpg",
+   "camera": "travels the whole film (snap to nearest frame, do not blend)",
+   "stops": [
+    {
+     "frame": 0,
+     "what": "above the summer street, van in the drive"
+    },
+    {
+     "frame": 119,
+     "what": "end: beside the van, wrap readable"
+    }
+   ],
+   "tells": "Alliance arrives at your house on a summer day.",
+   "notes": "Every take drew the small wrap lines and phone number as gibberish (e.g. '305-388-8484', 'OEBIBU - BALES'); replaced in every frame. Checked at source frames 0, 8, 16, 30, 45, 60, 100, 191; the patch adds no frame-to-frame flicker (median step 10.7 vs 11.0 unpatched). Phone path drifts right to keep the logo whole at the end.",
+   "flaws": "Wrap patch is from a 2.7K keyframe, slightly softer than its surroundings at native 4K near the end."
+  }
+ }
+}
