@@ -400,7 +400,7 @@ class Film {
      light motion frames while the picture moves, the sharp frame only for the frame the visitor stops on */
   async load() {
     if (this.started || !this.e || !this.size()) return; this.started = true; if (this.io) this.io.disconnect(); await webpP;
-    const e = this.e, N = e.n, fw = this.portrait ? 720 : 1280, sharp = e.hd && EXT === 'webp' && this.can.width >= fw * 1.1;
+    const e = this.e, N = e.n, sharp = e.hd && EXT === 'webp';   /* one sharp frame, fetched when the picture rests: wanted at every canvas size */
     const S = this.S = FL.seq({ el: this.el, n: N, sd: e.dir + (this.portrait ? e.m : e.d) + '/', hd: sharp ? e.dir + (this.portrait ? e.mh : e.dh) + '/' : null,
       on: (i, hd) => { this.loaded = S.loaded; this.hdn = S.hdn; if (hd || S.loaded < 3 || Math.abs(i - S.focus) < 9) { this.key = ''; anyTick(); } } });
     this.frames = S.frames;

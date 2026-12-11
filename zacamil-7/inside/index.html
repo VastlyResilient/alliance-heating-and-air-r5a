@@ -1246,7 +1246,7 @@ class Film {
     this.loaded = 0; this.hd = 0; this.size();
     /* frames come from the page's one loader (FL): this film first while it is on screen, the next film down the page behind it;
        light motion frames while the picture moves, the sharp frame only for the frame the visitor stops on */
-    const fw = this.por ? 720 : 1280, fh = this.por ? 1280 : 720, sharp = this.hdBase && Math.max(this.can.width / fw, this.can.height / fh) > 1.1;
+    const sharp = !!this.hdBase;   /* one sharp frame, fetched when the picture rests: wanted at every canvas size */
     const S = this.S = FL.seq({ el: this.el, n: this.N, sd: this.base, hd: sharp ? this.hdBase : null, focus: Math.round(this.tgt),
       on: (i, hd) => { if (gen !== this.gen) return; this.loaded = S.loaded; this.hd = S.hdn; if (hd || S.loaded < 3 || Math.abs(i - this.fi) < 9) { this.key = ''; this.later(); } } });
     this.frames = S.frames;

@@ -797,7 +797,7 @@ class Seq {
      light motion frames while the picture moves, the sharp frame only for the frame the visitor stops on */
   async load(portrait, canW) {
     if (this.started || !this.e) return; this.started = true; this.portrait = portrait; await webpP;
-    const e = this.e, N = e.n, fw = portrait ? 720 : 1280, sharp = e.hd && EXT === 'webp' && canW >= fw * 1.1;
+    const e = this.e, N = e.n, sharp = e.hd && EXT === 'webp';   /* one sharp frame, fetched when the picture rests: wanted at every canvas size */
     const S = this.S = FL.seq({ el: this.el, n: N, sd: e.dir + (portrait ? e.m : e.d) + '/', hd: sharp ? e.dir + (portrait ? e.mh : e.dh) + '/' : null,
       on: (i, hd) => { this.loaded = S.loaded; this.hdn = S.hdn; if (this.onload && (hd || S.loaded < 3 || Math.abs(i - S.focus) < 9)) this.onload(); } });
     this.frames = S.frames;
