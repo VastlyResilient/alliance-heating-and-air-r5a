@@ -691,17 +691,22 @@ window.FL = window.FL || (() => {
   const score = (S) => { if (S.rank != null) return S.rank; if (!S.el || !S.el.getClientRects().length) return 60; const r = S.el.getBoundingClientRect(), vh = innerHeight || 1;
     if (r.bottom > 0 && r.top < vh) return 0; return r.top >= vh ? 1 + (r.top - vh) / vh : 2 + (-r.bottom / vh) * 2; };
   const take = (S, P) => { for (const p of P) { if (!p.length) continue; let k = 0, bd = 1e9; for (let j = 0; j < p.length; j++) { const d = Math.abs(p[j] - S.focus); if (d < bd) { bd = d; k = j; } } return p.splice(k, 1)[0]; } return -1; };
+  /* frames are fetched with fetch(), not new Image(src): image requests started before the page's load event hold that event
+     back until they finish (measured: 15 s at 20 Mbps), fetches do not. The bytes go into the image through a short-lived blob URL. */
   function get(S, i, hd) {
-    const im = new Image(); im.decoding = 'async'; let done = false; hd ? hdAct++ : act++;
-    const fin = (ok) => { if (done) return; done = true; hd ? hdAct-- : act--; S.fly.delete(im); if (!hd) S.left--;
+    const im = new Image(); im.decoding = 'async'; im._fl = [(hd ? S.hd : S.sd).split('/').slice(-2, -1)[0], i]; let done = false, url = ''; hd ? hdAct++ : act++;
+    const ctl = window.AbortController ? new AbortController() : null;
+    const fin = (ok) => { if (done) return; done = true; hd ? hdAct-- : act--; S.fly.delete(im); if (url) URL.revokeObjectURL(url); if (!hd) S.left--;
       if (ok && !S.dead) (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { if (S.dead) return;
         if (hd) { S.hdf.set(i, im); if (!S.full) while (S.hdf.size > KEEP_HD) { const k = S.hdf.keys().next().value; S.hdf.delete(k); S.asked.delete(k); }
           S.hdn = S.hdf.size; if (S.full && S.hdf.size >= S.n) S.hdFull = true; }
         else { S.frames[i] = im; S.loaded++; }
         if (S.on) S.on(i, hd); });
       pump(); };
-    S.fly.set(im, fin); im.onload = () => fin(true); im.onerror = () => fin(false);
-    im.src = (hd ? S.hd : S.sd) + pad(i) + '.webp';
+    S.fly.set(im, () => { if (ctl) ctl.abort(); im.onload = im.onerror = null; fin(false); });
+    im.onload = () => fin(true); im.onerror = () => fin(false);
+    fetch((hd ? S.hd : S.sd) + pad(i) + '.webp', ctl ? { signal: ctl.signal } : {}).then((r) => (r.ok ? r.blob() : Promise.reject(r.status)))
+      .then((b) => { if (done) return; url = URL.createObjectURL(b); im.src = url; }).catch(() => fin(false));
   }
   function pump() {
     while (act < CONC) { let S = null, i = -1; for (const s of live) { if (s.sc > 40 && act) continue; i = take(s, s.P); if (i >= 0) { S = s; break; } } if (!S) break; get(S, i, false); }
@@ -727,7 +732,7 @@ window.FL = window.FL || (() => {
       S.timer = setTimeout(() => { if (S.dead) return; S.still = true; const i = both ? Math.floor(x) : Math.round(x); rest(i, both); if (S.on) S.on(i, true); }, REST_MS); };
     /* the sharp frame to draw for i right now, or null: only at rest, or when the whole sharp set is in */
     S.pick = (i) => ((S.still || S.hdFull) && S.hdf.get(i)) || null;
-    S.kill = () => { if (S.dead) return; S.dead = true; clearTimeout(S.timer); for (const [im, fin] of [...S.fly]) { im.onload = im.onerror = null; im.src = ''; fin(false); }
+    S.kill = () => { if (S.dead) return; S.dead = true; clearTimeout(S.timer); for (const [, stop] of [...S.fly]) stop();
       const k = live.indexOf(S); if (k >= 0) live.splice(k, 1); S.hdf.clear(); pump(); };
     live.push(S); kick(); return S;
   }
